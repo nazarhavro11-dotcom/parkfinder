@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkFinder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo" onclick="nav('home')">
+    <img src="images/logo.jpg" alt="logo">
+    <span>ParkFinder</span>
+</div>
+    <nav>
+        <button onclick="toggleTheme()">🌙</button>
+        <button onclick="nav('home')">Головна</button>
+        <button onclick="nav('catalog')">Каталог</button>
+        <button onclick="nav('tickets')"> Мої квитки</button>
+        <button onclick="nav('profile')">Профіль</button>
+        <button onclick="nav('auth')"> Увійти</button>
+    </nav>
+</header>
+
+<main>
+
+    <!-- Головна сторінка -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <h1>Знайди найкращі парки </h1>
+            <p>Відпочинок, природа та розваги</p>
+            <div class="search-bar">
+                <input id="search" type="text" placeholder=" Введи назву парку...">
+                <button onclick="search()">Знайти</button>
+            </div>
+        </div>
+
+        <h2 id="home-title">Популярні парки</h2>
+        <div id="popular" class="grid"></div>
+    </section>
+
+    <!-- Каталог -->
+    <section id="catalog" class="page">
+        <h2>Каталог парків</h2>
+        <select id="filter" onchange="filter()">
+            <option value="">Всі</option>
+            <option value="cheap">Дешеві (до 15$)</option>
+            <option value="expensive">Дорогі (від 15$)</option>
+        </select>
+        <div id="catalog-list" class="grid"></div>
+    </section>
+
+    <!-- Детальна сторінка -->
+    <section id="details" class="page">
+        <button onclick="nav('catalog')">⬅ Назад до каталогу</button>
+        <div id="details-content"></div>
+    </section>
+
+    <!-- Купити квиток -->
+    <section id="buy" class="page">
+        <h2>Купити квиток </h2>
+        <div id="buy-card" class="card"></div>
+        <br>
+        <input id="ticket-count" type="number" min="1" placeholder="Кількість квитків">
+        <button onclick="confirmBuy()">Підтвердити покупку</button>
+        <p id="buy-result"></p>
+    </section>
+
+    <!-- Мої квитки -->
+    <section id="tickets" class="page">
+        <h2>Мої квитки </h2>
+        <div id="tickets-list" class="grid"></div>
+    </section>
+
+    <!-- Профіль -->
+    <section id="profile" class="page">
+        <h2> Профіль</h2>
+        <div class="profile-box">
+            <h3>📊 Статистика</h3>
+            <p id="stats"></p>
+
+            <h3>🎟 Останні квитки</h3>
+            <div id="profile-tickets"></div>
+
+            <h3>❤️ Обране</h3>
+            <div id="fav-list"></div>
+
+            <h3>📝 Нотатки</h3>
+            <textarea id="notes" placeholder="Напиши свої нотатки..."></textarea>
+            <button onclick="saveNotes()">Зберегти</button>
+        </div>
+    </section>
+
+    <!-- Реєстрація -->
+    <section id="auth" class="page">
+        <h2> Реєстрація</h2>
+        <div class="profile-box">
+            <input id="username" type="text" placeholder="Ім'я">
+            <input id="email" type="email" placeholder="Email">
+            <button onclick="register()">Зареєструватися</button>
+            <p id="auth-result"></p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>🌿 ParkFinder © 2026</p>
+    <p>Розробник: Назар</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
